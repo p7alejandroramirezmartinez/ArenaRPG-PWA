@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+    --bg-dark: #0f172a; 
+    --panel-bg: #1e293b;
+    --primary-blue: #1d4ed8; 
+    --neon-blue: #3b82f6;
+    --text-white: #f8fafc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rajdhani', sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 50% 0%, #1e3a8a 0%, transparent 50%);
+}
+
+header { text-align: center; margin-bottom: 30px; margin-top: 20px;}
+header h1 { font-size: 2.8rem; color: var(--neon-blue); text-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
+header p { color: #94a3b8; font-size: 1.2rem; }
+
+main { width: 100%; max-width: 600px; }
+
+.monster-card {
+    background: var(--panel-bg);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border-left: 5px solid var(--primary-blue);
+}
+
+.monster-card h3 { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 5px;}
+.monster-card input, .monster-card select {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    font-size: 1.1rem;
+    width: 100%;
+}
+
+.action-panel { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
+
+.btn {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-offline { background: transparent; color: var(--text-white); border: 2px solid var(--primary-blue); }
+.btn-offline:hover { background: var(--primary-blue); box-shadow: 0 0 15px rgba(29, 78, 216, 0.6); }
+
+.btn-online { background: var(--primary-blue); color: white; border: 2px solid transparent;}
+.btn-online:hover:not(:disabled) { background: var(--neon-blue); transform: translateY(-2px); }
+.btn-online:disabled { background: #475569; cursor: not-allowed; transform: none; }
+
+#status-message { text-align: center; font-size: 1.1rem; font-weight: 600; min-height: 24px; }

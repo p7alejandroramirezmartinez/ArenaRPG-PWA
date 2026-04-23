@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena RPG - Tácticas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header>
+        <h1>Arena RPG</h1>
+        <p>Constructor de Equipos y Combate Distribuido</p>
+    </header>
+
+    <main id="main-content">
+        <div id="team-builder">
+            <div class="monster-card">
+                <h3>Monstruo 1</h3>
+                <input type="text" id="m1-name" placeholder="Nombre (Ej. Danko)" value="Danko">
+                <select id="m1-role">
+                    <option value="1">Tanque (Alto HP, Baja Atk)</option>
+                    <option value="2">Asesino (Bajo HP, Alto Atk)</option>
+                    <option value="3">Equilibrado (Stats Medios)</option>
+                </select>
+            </div>
+            
+            <div class="action-panel">
+                <button id="btn-guardar" class="btn btn-offline">💾 Guardar Equipo (Offline)</button>
+                <button id="btn-conectar" class="btn btn-online">🌐 Entrar a la Arena (Online)</button>
+                <p id="status-message"></p>
+            </div>
+        </div>
+
+        <div id="battle-arena" style="display: none; margin-top: 20px;">
+            <h2 style="text-align: center; color: var(--neon-blue); margin-bottom: 15px;">⚔️ ARENA MULTIJUGADOR ⚔️</h2>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px; text-align: center;">
+                <div class="monster-card" style="flex-direction: column; width: 45%;">
+                    <h3 id="my-name">Mi Monstruo</h3>
+                    <div style="background: #4a0404; width: 100%; height: 15px; border-radius: 5px;">
+                        <div id="my-hp-bar" style="background: #a6e3a1; height: 100%; width: 100%; transition: 0.5s;"></div>
+                    </div>
+                    <p>HP: <span id="my-hp">100</span></p>
+                </div>
+                
+                <h3 style="align-self: center; color: #f38ba8;">VS</h3>
+                
+                <div class="monster-card" style="flex-direction: column; width: 45%; border-left-color: #f38ba8;">
+                    <h3 id="enemy-name">Buscando...</h3>
+                    <div style="background: #4a0404; width: 100%; height: 15px; border-radius: 5px;">
+                        <div id="enemy-hp-bar" style="background: #a6e3a1; height: 100%; width: 100%; transition: 0.5s;"></div>
+                    </div>
+                    <p>HP: <span id="enemy-hp">???</span></p>
+                </div>
+            </div>
+
+            <button id="btn-atacar" class="btn btn-online" style="width: 100%; background: #e64553;" disabled>Atacar 🗡️</button>
+            
+            <div id="battle-log" style="margin-top: 15px; padding: 10px; background: #0f172a; border: 1px solid #475569; border-radius: 5px; height: 120px; overflow-y: auto; font-family: monospace;">
+                [Sistema]: Esperando conexión al árbitro...
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(() => console.log('✅ Service Worker registrado'))
+                .catch(err => console.log('❌ Error en Service Worker', err));
+        }
+    </script>
+</body>
+</html>
